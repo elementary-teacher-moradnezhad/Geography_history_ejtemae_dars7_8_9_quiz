@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سفر تکامل: از غار تا تمدن | آموزگار: سمانه مرادنژاد</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  :root{
+    --green:#2ecc71; --blue:#3498db; --orange:#e67e22; --gold:#f1c40f;
+    --purple:#9b59b6; --red:#e74c3c; --dark:#2c3e50;
+    --royal:#1a237e; --royal-gold:#ffd700; --yald:#b71c1c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg,#87ceeb 0%,#e0f7fa 30%,#fff8e7 70%,#ffe0b2 100%);
+    min-height:100vh; color:var(--dark); overflow-x:hidden;
+  }
+  .bg-decor{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .bg-decor span{position:absolute; font-size:2.2rem; opacity:.28; animation:float 8s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(8deg)}}
+  .d1{top:5%; left:3%; font-size:2.6rem;} .d2{top:15%; right:5%; animation-delay:1s;}
+  .d3{bottom:10%; left:8%; animation-delay:2s; font-size:2.6rem;} .d4{bottom:20%; right:6%; animation-delay:3s;}
+  .d5{top:40%; left:45%; animation-delay:1.5s;} .d6{top:60%; right:25%; animation-delay:2.5s;}
+
+  header{
+    position:relative; z-index:10; text-align:center; padding:12px 12px 8px;
+    background: linear-gradient(90deg,#1a237e,#00695c,#e65100,#6a1b9a,#1a237e);
+    background-size:400% 400%; animation:headerGrad 12s ease infinite;
+    color:#fff; box-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  @keyframes headerGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  header h1{font-size:1.25rem; text-shadow:0 2px 6px rgba(0,0,0,.4);}
+  .teacher-badge{
+    display:inline-block; margin-top:5px; padding:4px 18px; border-radius:30px;
+    background:linear-gradient(90deg,#ffd700,#ff9800,#ff4081,#7c4dff,#00e5ff,#ffd700);
+    background-size:300% 300%; animation:headerGrad 5s ease infinite;
+    font-weight:800; color:#1a237e; font-size:.88rem;
+    box-shadow:0 0 16px rgba(255,215,0,.8), inset 0 0 6px rgba(255,255,255,.6);
+  }
+  .top-status{
+    position:relative; z-index:10; display:flex; justify-content:space-between; align-items:center;
+    max-width:960px; margin:8px auto 0; padding:7px 12px; gap:8px;
+    background:rgba(255,255,255,.82); border-radius:16px; box-shadow:0 3px 12px rgba(0,0,0,.1);
+    font-weight:800; font-size:.8rem; flex-wrap:wrap;
+  }
+  .score-pill{background:linear-gradient(135deg,#ffd700,#ff9800); padding:4px 12px; border-radius:18px; color:#1a237e;}
+  .evo-mini{display:flex; align-items:center; gap:3px; font-size:.72rem;}
+  .evo-mini .step{opacity:.3; font-size:1.1rem; transition:.3s;}
+  .evo-mini .step.on{opacity:1; transform:scale(1.2);}
+
+  main{position:relative; z-index:10; max-width:960px; margin:0 auto; padding:12px 12px 50px;}
+  .screen{display:none; animation:fadeIn .4s ease;}
+  .screen.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:translateY(0)}}
+
+  .card{
+    background:rgba(255,255,255,.95); border-radius:24px; padding:22px 16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.14); border:3px solid #fff; text-align:center;
+  }
+  .title-grad{
+    font-size:1.55rem; font-weight:900; margin:6px 0;
+    background:linear-gradient(90deg,#2e7d32,#1565c0,#e65100,#6a1b9a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .name-input{
+    padding:12px 16px; border-radius:16px; border:3px solid #7c4dff; font-family:inherit;
+    font-size:1rem; width:min(300px,92%); text-align:center; outline:none; margin:14px 0;
+    box-shadow:0 4px 12px rgba(124,77,255,.25);
+  }
+  .name-input:focus{border-color:#ff9800;}
+  .btn{
+    font-family:inherit; font-weight:800; font-size:.95rem; padding:11px 26px;
+    border:none; border-radius:16px; cursor:pointer; color:#fff;
+    background:linear-gradient(135deg,#43a047,#2e7d32);
+    box-shadow:0 5px 16px rgba(46,125,50,.45); transition:.2s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:scale(.97);}
+  .btn-orange{background:linear-gradient(135deg,#fb8c00,#e65100);}
+  .btn-purple{background:linear-gradient(135deg,#8e24aa,#4a148c);}
+  .btn-blue{background:linear-gradient(135deg,#1e88e5,#0d47a1);}
+  .btn-yald{background:linear-gradient(135deg,#d32f2f,#7b1fa2); box-shadow:0 5px 18px rgba(183,28,28,.5);}
+
+  .world-cards{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+  .world-card{
+    flex:1 1 250px; max-width:300px; padding:18px 14px; border-radius:22px; color:#fff;
+    cursor:pointer; transition:.25s; box-shadow:0 8px 22px rgba(0,0,0,.2);
+    position:relative; overflow:hidden; border:3px solid rgba(255,255,255,.65);
+  }
+  .world-card:hover{transform:translateY(-5px) scale(1.02);}
+  .world-card .wic{font-size:2.8rem; display:block; margin-bottom:6px;}
+  .world-card h3{font-size:1.05rem; margin-bottom:5px;}
+  .world-card p{font-size:.8rem; opacity:.95; line-height:1.6;}
+  .world-card .wstatus{
+    margin-top:8px; font-size:.75rem; font-weight:800; background:rgba(255,255,255,.25);
+    padding:3px 10px; border-radius:12px; display:inline-block;
+  }
+  .wc-geo{background:linear-gradient(135deg,#0277bd,#26c6da,#00897b);}
+  .wc-cave{background:linear-gradient(135deg,#bf360c,#e65100,#f57c00);}
+  .wc-city{background:linear-gradient(135deg,#4a148c,#7b1fa2,#c2185b);}
+
+  .q-header{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-bottom:10px; flex-wrap:wrap;
+  }
+  .q-world-tag{padding:5px 12px; border-radius:12px; color:#fff; font-weight:800; font-size:.78rem;}
+  .q-progress{font-weight:800; font-size:.82rem; color:#455a64;}
+  .q-card{
+    background:#fff; border-radius:22px; padding:16px 14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12); border:2px solid #e3f2fd;
+  }
+  .q-card.geo-theme{background:linear-gradient(180deg,#f0f9ff,#e1f5fe);}
+  .q-card.cave-theme{background:linear-gradient(180deg,#fff8f0,#ffecb3);}
+  .q-card.city-theme{background:linear-gradient(180deg,#fdf4ff,#f3e5f5);}
+  .q-title{font-weight:800; font-size:.95rem; color:#1a237e; line-height:1.8; margin-bottom:8px;}
+  .q-points{
+    display:inline-block; background:var(--gold); color:#1a237e; font-size:.7rem;
+    padding:2px 9px; border-radius:10px; font-weight:800; margin-bottom:6px;
+  }
+  .q-img{font-size:2.2rem; text-align:center; margin:6px 0 10px; letter-spacing:6px;}
+
+  .tools-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:9px;}
+  .tool-item{
+    background:#fff; border:3px solid #cfd8dc; border-radius:16px; padding:9px 5px;
+    text-align:center; cursor:pointer; transition:.2s; font-size:.78rem; font-weight:700;
+  }
+  .tool-item .tic{font-size:1.8rem; display:block; margin-bottom:3px;}
+  .tool-item:hover{transform:translateY(-3px);}
+  .tool-item.picked{border-color:var(--green); background:#e8f5e9;}
+  .tool-item.rejected{border-color:var(--red); background:#ffebee; animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .bubbles-area{
+    position:relative; height:200px; background:linear-gradient(180deg,#b3e5fc,#e1f5fe 60%,#fff);
+    border-radius:18px; overflow:hidden; border:2px solid #81d4fa;
+  }
+  .bubble{
+    position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    text-align:center; font-size:.7rem; font-weight:800; padding:6px; cursor:pointer;
+    color:#01579b; background:radial-gradient(circle at 30% 30%,#fff,#81d4fa);
+    box-shadow:inset 0 0 14px rgba(255,255,255,.9), 0 4px 12px rgba(2,119,189,.3);
+    border:2px solid #4fc3f7; transition:.2s; animation:floatB 4s ease-in-out infinite;
+  }
+  @keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .bubble.pop{transform:scale(1.5); opacity:0; transition:.35s;}
+  .bubble.wrong-pop{background:radial-gradient(circle at 30% 30%,#fff,#ef9a9a); border-color:#e57373; color:#b71c1c; animation:shake .4s;}
+
+  .fishing-area{
+    position:relative; height:210px; background:linear-gradient(180deg,#4fc3f7,#0288d1 40%,#01579b);
+    border-radius:18px; overflow:hidden; border:3px solid #0277bd;
+  }
+  .fish{
+    position:absolute; font-size:.78rem; font-weight:800; color:#fff;
+    padding:7px 12px; border-radius:18px; cursor:pointer; white-space:nowrap;
+    background:linear-gradient(135deg,#ff7043,#ff5722); box-shadow:0 4px 10px rgba(0,0,0,.35);
+    border:2px solid #fff; animation:swim 6s linear infinite;
+  }
+  .fish::before{content:"🐟 ";}
+  .fish.caught{background:linear-gradient(135deg,#43a047,#2e7d32); transform:translateY(-180px) scale(.3); opacity:0; transition:.5s;}
+  @keyframes swim{0%{left:-30%}100%{left:105%}}
+
+  .sort-list{display:flex; flex-direction:column; gap:8px; margin:8px 0;}
+  .sort-item{
+    background:#fff; border:2px solid #b39ddb; border-radius:14px; padding:9px 10px;
+    font-size:.83rem; font-weight:700; display:flex; align-items:center; gap:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,.08);
+  }
+  .sort-item .sort-num{
+    background:#7e57c2; color:#fff; min-width:24px; height:24px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.75rem;
+  }
+  .sort-item .moves{margin-right:auto; display:flex; gap:4px;}
+  .sort-item .moves button{
+    border:none; background:#ede7f6; color:#4527a0; width:28px; height:28px;
+    border-radius:8px; font-weight:900; cursor:pointer; font-size:.85rem;
+  }
+  .sort-item .moves button:active{background:#d1c4e9;}
+  .sort-item.correct{border-color:var(--green); background:#e8f5e9;}
+  .sort-item.wrong{border-color:var(--red); background:#ffebee;}
+
+  .puzzle-board{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-bottom:12px;}
+  .puzzle-slot{
+    min-height:68px; border:3px dashed #b0bec5; border-radius:14px; display:flex;
+    align-items:center; justify-content:center; padding:6px; background:#fafafa;
+    font-size:.75rem; color:#78909c; cursor:pointer; transition:.2s; position:relative; text-align:center;
+  }
+  .puzzle-slot.filled{border-style:solid; border-color:#66bb6a; background:#e8f5e9; color:#1b5e20; cursor:default;}
+  .puzzle-slot .slot-num{
+    position:absolute; top:3px; right:6px; font-size:.62rem; font-weight:800;
+    background:#90a4ae; color:#fff; border-radius:50%; width:18px; height:18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .puzzle-slot.filled .slot-num{background:#43a047;}
+  .puzzle-pieces{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
+  .puzzle-piece{
+    background:linear-gradient(135deg,#fff,#f1f8e9); border:3px solid #81c784; border-radius:14px;
+    padding:8px 10px; cursor:pointer; font-size:.76rem; font-weight:700; max-width:220px;
+    box-shadow:0 3px 10px rgba(76,175,80,.25); transition:.2s; text-align:center;
+  }
+  .puzzle-piece:hover{transform:translateY(-2px);}
+  .puzzle-piece.selected{border-color:#ff9800; background:#fff3e0; box-shadow:0 0 14px rgba(255,152,0,.7); transform:scale(1.03);}
+  .puzzle-piece .pic{font-size:1.4rem; display:block; margin-bottom:2px;}
+
+  .tf-row{background:#f5f9ff; border:2px solid #e3f2fd; border-radius:14px; padding:9px 11px; margin-bottom:9px;}
+  .tf-row p{font-weight:700; font-size:.88rem; margin-bottom:6px; line-height:1.6;}
+  .tf-buttons{display:flex; gap:10px; justify-content:center;}
+  .tf-btn{
+    font-size:1rem; padding:8px 20px; border-radius:12px; border:2px solid transparent;
+    cursor:pointer; font-weight:800; transition:.2s; font-family:inherit;
+  }
+  .tf-true{background:#e8f5e9; color:#2e7d32; border-color:#66bb6a;}
+  .tf-false{background:#ffebee; color:#c62828; border-color:#ef5350;}
+  .tf-btn.chosen-correct{background:#43a047; color:#fff;}
+  .tf-btn.chosen-wrong{background:#e53935; color:#fff;}
+
+  .scramble-wrap{background:#fff3e0; border:2px dashed #ffb74d; border-radius:16px; padding:12px; margin-top:6px;}
+  .scramble-sentence{font-size:.92rem; font-weight:700; margin-bottom:8px; line-height:1.8;}
+  .scramble-letters{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;}
+  .letter-tile{
+    background:linear-gradient(135deg,#ffca28,#ffa000); color:#fff; font-weight:900; font-size:1rem;
+    width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 3px 8px rgba(255,160,0,.4); transition:.15s; user-select:none;
+  }
+  .letter-tile:active{transform:scale(.92);}
+  .letter-tile.used{opacity:.25; pointer-events:none;}
+  .scramble-answer{
+    min-height:44px; background:#fff; border:3px solid #ff9800; border-radius:12px;
+    display:flex; gap:5px; align-items:center; justify-content:center; padding:5px; margin-bottom:8px; flex-wrap:wrap;
+  }
+  .scramble-answer .letter-tile{background:linear-gradient(135deg,#43a047,#2e7d32); width:36px; height:36px; font-size:.95rem;}
+  .scramble-answer .letter-tile.wrong{background:linear-gradient(135deg,#e53935,#b71c1c);}
+
+  .match-wrap{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .match-col{display:flex; flex-direction:column; gap:7px;}
+  .match-item{
+    background:#fff; border:2px solid #90caf9; border-radius:12px; padding:9px 8px;
+    cursor:pointer; font-size:.8rem; font-weight:700; transition:.2s; text-align:center;
+  }
+  .match-item.selected{background:#e3f2fd; border-color:#1976d2; box-shadow:0 0 10px rgba(25,118,210,.5);}
+  .match-item.matched{background:#e8f5e9; border-color:#66bb6a; opacity:.65; pointer-events:none;}
+  .match-item.wrong-match{animation:shake .4s; border-color:#e53935; background:#ffebee;}
+
+  .feedback{margin-top:10px; padding:9px 12px; border-radius:12px; font-weight:700; font-size:.84rem; display:none;}
+  .feedback.show{display:block; animation:fadeIn .3s;}
+  .feedback.ok{background:#e8f5e9; color:#1b5e20; border:2px solid #66bb6a;}
+  .feedback.no{background:#ffebee; color:#b71c1c; border:2px solid #ef5350;}
+  .q-footer{display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:8px; flex-wrap:wrap;}
+
+  .yald-card{
+    background:linear-gradient(160deg,#2a0808,#5c1010 50%,#8e1b1b);
+    border-radius:26px; padding:20px 14px; color:#fff; text-align:center;
+    border:3px solid #ffd700; box-shadow:0 12px 36px rgba(0,0,0,.4);
+    position:relative; overflow:hidden;
+  }
+  .yald-melons{font-size:1.8rem; letter-spacing:8px; margin-bottom:4px;}
+  .yald-title{font-family:'Noto Nastaliq Urdu', serif; font-size:1.45rem; color:#ffd700; text-shadow:0 2px 10px rgba(255,215,0,.6); margin-bottom:4px;}
+  .yald-greet{font-size:.9rem; color:#ffe0b2; margin-bottom:12px;}
+  .wheel-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:360px; margin:0 auto 14px;}
+  .wheel-num{
+    background:radial-gradient(circle at 30% 30%,#ff5252,#b71c1c);
+    border:2px solid #ffd700; border-radius:14px; padding:10px 4px; font-weight:900;
+    font-size:1.05rem; color:#fff; cursor:pointer; transition:.2s;
+    box-shadow:0 4px 10px rgba(0,0,0,.4);
+  }
+  .wheel-num:hover{transform:scale(1.08); box-shadow:0 0 16px rgba(255,215,0,.8);}
+  .wheel-num.spinning{animation:spinNum .6s infinite;}
+  @keyframes spinNum{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(5deg)}}
+  .hafez-box{
+    background:rgba(255,248,225,.95); color:#3e2723; border-radius:18px; padding:14px 12px;
+    max-width:540px; margin:10px auto 0; border:3px solid #ffd700; text-align:right;
+    box-shadow:0 8px 24px rgba(0,0,0,.3);
+  }
+  .hafez-box h4{text-align:center; font-family:'Noto Nastaliq Urdu', serif; color:#b71c1c; font-size:1.15rem; margin-bottom:6px;}
+  .hafez-verse{font-family:'Noto Nastaliq Urdu', serif; font-size:1rem; line-height:2.3; text-align:center; color:#4e342e; direction:rtl;}
+  .hafez-meaning{font-size:.82rem; color:#5d4037; text-align:center; margin-top:8px; line-height:1.8;}
+
+  #reportScreen{position:relative; border-radius:24px; overflow:hidden; border:4px solid var(--royal-gold); box-shadow:0 14px 40px rgba(0,0,0,.35);}
+  .persepolis-bg{
+    position:absolute; inset:0; z-index:0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255,215,0,.35), transparent 60%),
+      linear-gradient(180deg,#0d1b4c 0%,#1a237e 35%,#4a148c 70%,#ff8f00 100%);
+  }
+  .persepolis-bg::before{
+    content:""; position:absolute; bottom:0; left:0; right:0; height:52%;
+    background: repeating-linear-gradient(90deg, rgba(255,215,0,.28) 0 12px, transparent 12px 32px);
+    clip-path: polygon(0 100%, 0 25%, 8% 25%, 8% 12%, 14% 12%, 14% 25%, 20% 25%, 20% 100%, 80% 100%, 80% 25%, 86% 25%, 86% 12%, 92% 12%, 92% 25%, 100% 25%, 100% 100%);
+  }
+  .persepolis-bg::after{content:"🏛️"; position:absolute; bottom:6%; left:50%; transform:translateX(-50%); font-size:6.5rem; opacity:.25;}
+  .report-content{position:relative; z-index:2; padding:20px 14px 24px; text-align:center; color:#fff;}
+  .report-crown{font-size:2.4rem;}
+  .report-title{font-family:'Noto Nastaliq Urdu', serif; font-size:1.45rem; color:#ffd700; text-shadow:0 2px 8px rgba(0,0,0,.7); margin:4px 0;}
+  .report-sub{font-family:'Noto Nastaliq Urdu', serif; font-size:1rem; color:#fff3c4; margin-bottom:10px;}
+  .report-teacher{
+    display:inline-block; padding:5px 20px; border-radius:24px; font-weight:900; font-size:.95rem;
+    background:linear-gradient(90deg,#ffd700,#ff9800,#ff4081,#7c4dff,#00e5ff,#ffd700);
+    background-size:300% 300%; animation:headerGrad 5s ease infinite; color:#1a237e;
+    box-shadow:0 0 18px rgba(255,215,0,.9); margin-bottom:12px;
+  }
+  .report-score-box{background:rgba(13,27,76,.68); border:3px solid #ffd700; border-radius:18px; padding:12px; margin:10px auto; max-width:460px;}
+  .report-total{font-family:'Noto Nastaliq Urdu', serif; font-size:1.75rem; color:#ffd700;}
+  .report-outof{font-size:.9rem; color:#e3f2fd;}
+  .report-breakdown{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0;}
+  .rb-card{flex:1 1 100px; background:rgba(255,255,255,.14); border:2px solid rgba(255,215,0,.6); border-radius:14px; padding:8px; font-size:.76rem;}
+  .rb-card .rbi{font-size:1.5rem; display:block;}
+  .rb-card .rb-score{font-weight:900; font-size:.98rem; color:#ffd700; margin-top:3px;}
+  .report-medal{font-size:2.8rem; margin:4px 0;}
+  .report-msg{font-family:'Noto Nastaliq Urdu', serif; font-size:.95rem; line-height:2; color:#fff8e1; max-width:500px; margin:6px auto;}
+  .report-hafez{background:rgba(255,248,225,.92); color:#3e2723; border-radius:16px; padding:12px; max-width:520px; margin:12px auto; border:2px solid #ffd700;}
+  .report-hafez h4{text-align:center; font-family:'Noto Nastaliq Urdu', serif; color:#b71c1c; font-size:1rem; margin-bottom:4px;}
+  .report-hafez .verse{font-family:'Noto Nastaliq Urdu', serif; font-size:.9rem; line-height:2; text-align:center; color:#4e342e;}
+  .report-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+
+  .confetti{position:fixed; width:9px; height:9px; z-index:9999; pointer-events:none; animation:confettiFall 3s linear forwards;}
+  @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg); opacity:0;}}
+
+  @media(max-width:600px){
+    header h1{font-size:1.05rem;}
+    .teacher-badge{font-size:.78rem; padding:4px 14px;}
+    .title-grad{font-size:1.35rem;}
+    .match-wrap{grid-template-columns:1fr 1fr; gap:6px;}
+    .match-item{font-size:.72rem; padding:7px 5px;}
+    .wheel-grid{grid-template-columns:repeat(3,1fr);}
+    .report-title{font-size:1.15rem;}
+    .report-total{font-size:1.4rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor">
+  <span class="d1">🌳</span><span class="d2">🌍</span><span class="d3">🌊</span>
+  <span class="d4">🧭</span><span class="d5">🏛️</span><span class="d6">🔥</span>
+</div>
+
+<header>
+  <h1>🗺️ سفر تکامل: از غار تا تمدن 🔥🏛️</h1>
+  <div class="teacher-badge">✨ آموزگار: سمانه مرادنژاد ✨</div>
+</header>
+
+<div class="top-status" id="topStatus" style="display:none;">
+  <div class="score-pill" id="scorePill">امتیاز: ۰ از ۹۰</div>
+  <div class="evo-mini" id="evoMini">
+    <span class="step on">🧍‍♂️</span>
+    <span class="step">🔥</span>
+    <span class="step">🌾</span>
+    <span class="step">🏡</span>
+    <span class="step">🏙️</span>
+    <span class="step">🗺️</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="screen active" id="screenTitle">
+    <div class="card">
+      <div style="font-size:3rem;">🗺️🔥🏛️</div>
+      <div class="title-grad">سفر تکامل: از غار تا تمدن</div>
+      <p style="font-size:.92rem; color:#455a64; line-height:1.9; margin:6px 0 10px;">
+        به یک ماجراجویی آموزشی در دل تاریخ خوش آمدی!<br>
+        <b>درس‌های ۷، ۸ و ۹ مطالعات اجتماعی چهارم دبستان</b>
+      </p>
+      <input type="text" id="studentName" class="name-input" placeholder="نام و نام خانوادگی‌ات را بنویس..." maxlength="30">
+      <br>
+      <button class="btn" onclick="goWorldSelect()">🚀 ورود به دنیاهای بازی</button>
+      <p style="margin-top:12px; font-size:.78rem; color:#607d8b;">مجموع امتیاز: ۹۰ | هر درس: ۳۰ امتیاز | هر خطا: −۲ امتیاز</p>
+    </div>
+  </section>
+
+  <section class="screen" id="screenSelect">
+    <div class="card">
+      <div class="title-grad" style="font-size:1.35rem;">دنیای خودت را انتخاب کن! 🌟</div>
+      <p style="font-size:.86rem; color:#455a64;">روی هر دنیا بزن تا سؤال‌هایش یکی‌یکی شروع شوند.</p>
+      <div class="world-cards">
+        <div class="world-card wc-geo" onclick="startWorld('geo')">
+          <span class="wic">🌍🔍</span>
+          <h3>دنیای جغرافی‌دانان</h3>
+          <p>درس ۷: چگونه محیط‌های زندگی را مطالعه می‌کنند؟</p>
+          <div class="wstatus" id="statusGeo">۷ سؤال | ۳۰ امتیاز</div>
+        </div>
+        <div class="world-card wc-cave" onclick="startWorld('cave')">
+          <span class="wic">⛰️🔥</span>
+          <h3>دنیای انسان‌های اولیه</h3>
+          <p>درس ۸: نخستین روستاها چگونه به وجود آمدند؟</p>
+          <div class="wstatus" id="statusCave">۶ سؤال | ۳۰ امتیاز</div>
+        </div>
+        <div class="world-card wc-city" onclick="startWorld('city')">
+          <span class="wic">🏰✍️</span>
+          <h3>دنیای تکامل‌یافته‌ها</h3>
+          <p>درس ۹: نخستین شهرها و شکل‌گیری تمدن</p>
+          <div class="wstatus" id="statusCity">۷ سؤال | ۳۰ امتیاز</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn btn-yald" id="btnGoHafez" onclick="goHafez()" style="display:none;">🍉 رفتن به فال حافظ یلدا</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screenQuestion">
+    <div class="q-header">
+      <span class="q-world-tag" id="qWorldTag">دنیای جغرافی‌دانان</span>
+      <span class="q-progress" id="qProgress">سؤال ۱ از ۷</span>
+    </div>
+    <div class="q-card" id="qCard"></div>
+    <div class="feedback" id="qFeedback"></div>
+    <div class="q-footer">
+      <button class="btn btn-blue" onclick="backToSelect()">⬅️ بازگشت به دنیاها</button>
+      <button class="btn" id="btnNextQ" onclick="nextQuestion()" style="display:none;">سؤال بعدی ➡️</button>
+    </div>
+  </section>
+
+  <section class="screen" id="hafezScreen">
+    <div class="yald-card" id="yaldCard">
+      <div class="yald-melons">🍉🕯️🍉🕯️</div>
+      <div class="yald-title">شب یلدا مبارک! 🌙</div>
+      <div class="yald-greet">یک شماره از ۱ تا ۱۲ انتخاب کن تا فال حافظت را بگیریم.</div>
+      <div class="wheel-grid" id="wheelGrid"></div>
+      <div id="hafezResult"></div>
+      <div style="margin-top:14px;">
+        <button class="btn btn-orange" id="btnGoReport" onclick="finishGame()" style="display:none;">👑 دیدن کارنامه هخامنشی</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="reportScreen">
+    <div id="reportCapture" style="position:relative; border-radius:24px; overflow:hidden; border:4px solid var(--royal-gold);">
+      <div class="persepolis-bg"></div>
+      <div class="report-content">
+        <div class="report-crown">👑</div>
+        <div class="report-title">کارنامه افتخار هخامنشی</div>
+        <div class="report-sub">به نام خداوند جان و خرد</div>
+        <div class="report-teacher">✨ آموزگار: سمانه مرادنژاد ✨</div>
+        <div style="font-size:.98rem; font-weight:800; margin-bottom:4px;" id="reportName">دانش‌آموز عزیز</div>
+        <div class="report-score-box">
+          <div class="report-total" id="reportTotal">۰ از ۹۰</div>
+          <div class="report-outof" id="reportOutOf">نمره از ۲۰: —</div>
+        </div>
+        <div class="report-breakdown" id="reportBreakdown"></div>
+        <div class="report-medal" id="reportMedal">🏅</div>
+        <div class="report-msg" id="reportMsg"></div>
+        <div class="report-hafez" id="reportHafez"></div>
+      </div>
+    </div>
+    <div class="report-actions" style="position:relative; z-index:5;">
+      <button class="btn btn-orange" onclick="saveReportImage()">📸 ذخیره عکس کارنامه</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const state = {
+  studentName: 'دانش‌آموز عزیز',
+  perWorld: {
+    geo:  {score:0, done:false},
+    cave: {score:0, done:false},
+    city: {score:0, done:false}
+  },
+  evoStep: 0,
+  currentWorld: null,
+  currentQ: 0,
+  chosenFal: null
+};
+
+function toFa(n){ return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function getTotalScore(){
+  return Math.min(90,
+    Math.max(0, Math.min(30, state.perWorld.geo.score)) +
+    Math.max(0, Math.min(30, state.perWorld.cave.score)) +
+    Math.max(0, Math.min(30, state.perWorld.city.score))
+  );
+}
+
+let audioCtx=null;
+function beep(freq,dur,type='sine',vol=.14){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq; o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+    o.start(); o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function sCorrect(){ beep(660,.11); setTimeout(()=>beep(880,.14),100); setTimeout(()=>beep(1100,.18),220); }
+function sWrong(){ beep(170,.22,'sawtooth',.12); }
+function sPop(){ beep(520,.08,'square',.12); }
+
+function confettiBurst(n=18){
+  const cols=['#ffd700','#ff4081','#00e5ff','#76ff03','#ff9800','#7c4dff','#ff1744'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-15px';
+    c.style.background=cols[Math.floor(Math.random()*cols.length)];
+    c.style.animationDuration=(1.6+Math.random()*1.6)+'s';
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3800);
+  }
+}
+
+function updateTopUI(){
+  document.getElementById('scorePill').textContent='امتیاز: '+toFa(getTotalScore())+' از ۹۰';
+  const steps=document.querySelectorAll('#evoMini .step');
+  steps.forEach((el,i)=>el.classList.toggle('on', i<=state.evoStep));
+}
+function advanceEvo(){
+  if(state.evoStep<5){ state.evoStep++; updateTopUI(); }
+}
+
+/* =========================================================
+   سیستم امتیازدهی عادلانه:
+   - پاسخ درست: + امتیاز کامل آن بخش (تا سقف ۳۰ برای هر درس)
+   - پاسخ نادرست: −۲ امتیاز از همان درس (حداقل صفر)
+   - هیچ‌گاه امتیاز از ۳۰ در هر درس یا ۹۰ در کل بیشتر نمی‌شود
+   ========================================================= */
+function awardScore(worldKey, pts, correct){
+  const w = state.perWorld[worldKey];
+  if(correct){
+    const allowed = Math.max(0, 30 - w.score);
+    const add = Math.max(0, Math.min(pts, allowed));
+    w.score += add;
+    if(add > 0){ sCorrect(); advanceEvo(); confettiBurst(12); }
+  } else {
+    w.score = Math.max(0, w.score - 2);
+    sWrong();
+  }
+  updateTopUI();
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goWorldSelect(){
+  const nm=document.getElementById('studentName').value.trim();
+  if(nm) state.studentName=nm;
+  document.getElementById('topStatus').style.display='flex';
+  updateTopUI();
+  showScreen('screenSelect');
+}
+function backToSelect(){
+  showScreen('screenSelect');
+  updateWorldStatuses();
+  checkAllDone();
+}
+function updateWorldStatuses(){
+  for(const k of ['geo','cave','city']){
+    const el=document.getElementById('status'+k[0].toUpperCase()+k.slice(1));
+    if(el){
+      el.textContent = state.perWorld[k].done
+        ? '✅ تمام شد | '+toFa(Math.min(30,state.perWorld[k].score))+' از ۳۰'
+        : QUESTIONS[k].length+' سؤال | ۳۰ امتیاز';
+    }
+  }
+}
+function checkAllDone(){
+  if(state.perWorld.geo.done && state.perWorld.cave.done && state.perWorld.city.done){
+    document.getElementById('btnGoHafez').style.display='inline-block';
+  }
+}
+
+/* =========================================================
+   بانک سوالات (مجموع هر درس دقیقاً ۳۰ امتیاز)
+   ========================================================= */
+const QUESTIONS = {
+  geo: [
+    {
+      type:'tools',
+      title:'از بین وسایل زیر، فقط ابزارهای جغرافی‌دان را انتخاب کن!',
+      img:'🗺️ 📷 🎬 📚 💻 🌍 | 🎸 🍕 ⚽ 🧦 🚗 🥄',
+      pts:6,
+      items:[
+        {ic:'🗺️',name:'نقشه',ok:true},{ic:'📷',name:'دوربین',ok:true},
+        {ic:'🎬',name:'فیلم',ok:true},{ic:'📚',name:'کتاب',ok:true},
+        {ic:'💻',name:'رایانه',ok:true},{ic:'🌍',name:'کره جغرافیایی',ok:true},
+        {ic:'🎸',name:'گیتار',ok:false},{ic:'🍕',name:'پیتزا',ok:false},
+        {ic:'⚽',name:'توپ',ok:false},{ic:'🧦',name:'جوراب',ok:false},
+        {ic:'🚗',name:'ماشین اسباب‌بازی',ok:false},{ic:'🥄',name:'قاشق',ok:false}
+      ]
+    },
+    {
+      type:'bubble',
+      title:'جغرافی‌دان کیست؟ حبابِ پاسخ درست را بترکان!',
+      pts:4,
+      options:[
+        {txt:'کسی که مکان‌ها و زندگی مردم را مطالعه می‌کند',ok:true},
+        {txt:'کسی که ستاره‌ها را می‌شمارد',ok:false},
+        {txt:'کسی که ماهی می‌گیرد',ok:false}
+      ]
+    },
+    {
+      type:'fishing',
+      title:'مهم‌ترین وسیله جغرافی‌دان کدام است؟ ماهیِ درست را بگیر!',
+      pts:4,
+      options:[{txt:'نقشه',ok:true},{txt:'آتش',ok:false},{txt:'کوزه',ok:false}]
+    },
+    {
+      type:'sort',
+      title:'مراحل کار جغرافی‌دان را به ترتیب درست مرتب کن!',
+      pts:5,
+      steps:[
+        'طرح پرسش',
+        'بازدید و مشاهده دقیق',
+        'مطالعه کتاب‌های جغرافیایی',
+        'استفاده از وسایل (نقشه، عکس، فیلم)',
+        'پیشنهاد برای حل مشکلات مردم'
+      ]
+    },
+    {
+      type:'tf',
+      title:'جمله‌های زیر را درست یا نادرست تشخیص بده.',
+      pts:6,
+      perPts:2,
+      rows:[
+        {txt:'همه محیط‌های زندگی شبیه هم هستند.', ok:false},
+        {txt:'روستاها در کنار رودهای پرآب به وجود آمدند.', ok:true},
+        {txt:'تقسیم کار باعث پیشرفت شهرها شد.', ok:true}
+      ]
+    },
+    {
+      type:'scramble',
+      title:'با حروف نامرتب، کلمه درست را بساز!',
+      pts:5,
+      items:[
+        {sentence:'مهم‌ترین وسیله جغرافی‌دان، <b>ن____ه</b> است.', letters:['ه','ق','ش','ن','م','ا','ر'], answer:'نقشه'},
+        {sentence:'جغرافی‌دان برای مشاهده دقیق محیط از <b>د____ن</b> استفاده می‌کند.', letters:['ن','ر','و','ب','ی','د'], answer:'دوربین'}
+      ]
+    },
+    {
+      type:'match',
+      title:'کلمات ستون راست را با عبارت‌های ستون چپ مچ کن!',
+      pts:4,
+      pairs:[
+        {left:'نقشه', right:'مهم‌ترین وسیله جغرافی‌دان'},
+        {left:'کره جغرافیایی', right:'مدل کوچک‌شده زمین'}
+      ]
+    }
+  ],
+  cave: [
+    {
+      type:'puzzle',
+      title:'پازل مراحل تبدیل انسان غارنشین به روستایی را بچین!',
+      img:'🧍‍♂️ ➔ ⚡ ➔ 🔥 ➔ 🌾 ➔ 👨‍🌾 ➔ 🏡',
+      pts:6,
+      pieces:[
+        {ic:'🏕️', txt:'انسان‌ها کوچ‌نشین و بی‌خانمان بودند و به غار پناه می‌بردند.'},
+        {ic:'⚡', txt:'صاعقه به جنگل خورد و آتش کشف شد.'},
+        {ic:'🍲', txt:'آتش باعث پختن غذا، گرم شدن و دور کردن حیوانات شد.'},
+        {ic:'🌾', txt:'کشاورزی و دامداری به وجود آمد (تولید اضافه).'},
+        {ic:'👨‍🌾', txt:'تقسیم کار (کشاورز، کوزه‌گر، ابزارساز).'},
+        {ic:'🏡', txt:'یکجانشینی کنار رودخانه پرآب و تولد نخستین روستا.'}
+      ]
+    },
+    {
+      type:'tools',
+      title:'رعد و برق شدید شروع شد و باران می‌بارد! برای در امان ماندن از سرما و حیوانات وحشی چه باید کرد؟',
+      img:'⛈️ 🌧️ 🐺 ❄️',
+      pts:4,
+      singleChoice:true,
+      items:[
+        {ic:'🌳',name:'بالا رفتن از درخت',ok:false},
+        {ic:'⛰️',name:'پناه بردن به غار',ok:true},
+        {ic:'🏃',name:'دویدن در دشت',ok:false}
+      ]
+    },
+    {
+      type:'bubble',
+      title:'آتش چه تحولی در زندگی انسان اولیه ایجاد کرد؟ حباب درست را بترکان!',
+      pts:4,
+      options:[
+        {txt:'پختن غذا و گرم شدن',ok:true},
+        {txt:'ساختن خانه‌های آجری',ok:false},
+        {txt:'اختراع خط و نوشتن',ok:false}
+      ]
+    },
+    {
+      type:'tf',
+      title:'جمله‌های زیر را درست یا نادرست تشخیص بده.',
+      pts:6,
+      perPts:2,
+      rows:[
+        {txt:'انسان اولیه از میوه درختان، ریشه گیاهان و شکار حیوانات غذا می‌خورد.', ok:true},
+        {txt:'آتش باعث دور شدن حیوانات وحشی و روشن شدن شب‌ها شد.', ok:true},
+        {txt:'انسان اولیه از همان ابتدا خانه‌های محکم آجری داشت.', ok:false}
+      ]
+    },
+    {
+      type:'scramble',
+      title:'با حروف نامرتب، کلمه درست را بساز!',
+      pts:6,
+      items:[
+        {sentence:'انسان اولیه با دیدن صاعقه، <b>آ____ش</b> را کشف کرد.', letters:['ش','آ','ت'], answer:'آتش'},
+        {sentence:'با <b>ک____زی</b>، انسان‌ها غذای کافی تولید و ذخیره کردند.', letters:['ش','ک','ا','و','ر','ز','ی'], answer:'کشاورزی'}
+      ]
+    },
+    {
+      type:'match',
+      title:'کلمات ستون راست را با عبارت‌های ستون چپ مچ کن!',
+      pts:4,
+      pairs:[
+        {left:'آتش', right:'وسیله گرم شدن و پختن غذا'},
+        {left:'کشاورزی', right:'تولید غذای کافی و ذخیره آن'}
+      ]
+    }
+  ],
+  city: [
+    {
+      type:'puzzle',
+      title:'پازل مراحل تبدیل روستا به شهر را بچین!',
+      img:'🏡 ➔ 🚶 ➔ 🧱 ➔ ⚖️ ➔ ✍️ ➔ 👑 ➔ 🏰',
+      pts:6,
+      pieces:[
+        {ic:'🚶', txt:'افزایش جمعیت در روستاهای کنار رودخانه.'},
+        {ic:'🧱', txt:'تقسیم کار تخصصی و تولید کالاهای اضافه.'},
+        {ic:'⚖️', txt:'مشکل داد و ستد کالا با کالا و نیاز به وسیله سنجش.'},
+        {ic:'✍️', txt:'اختراع خط (خط میخی) برای نوشتن قراردادها.'},
+        {ic:'👑', txt:'ظهور فرمانروایان برای نظم و قانون.'},
+        {ic:'🏰', txt:'تشکیل نخستین شهرها و شکل‌گیری تمدن.'}
+      ]
+    },
+    {
+      type:'sort',
+      title:'مراحل شکل‌گیری شهر را به ترتیب درست مرتب کن!',
+      pts:5,
+      steps:[
+        'افزایش جمعیت روستا',
+        'تقسیم کار',
+        'مشکل داد و ستد',
+        'اختراع خط',
+        'تشکیل شهر و تمدن'
+      ]
+    },
+    {
+      type:'bubble',
+      title:'چرا انسان‌ها برای مبادله کالا با کالا به مشکل خوردند؟ حباب درست را بترکان!',
+      pts:4,
+      options:[
+        {txt:'چون ارزش کالاها برابر نبود',ok:true},
+        {txt:'چون راه‌ها خراب بود',ok:false},
+        {txt:'چون آب نبود',ok:false}
+      ]
+    },
+    {
+      type:'fishing',
+      title:'برای نوشتن قراردادها چه چیزی اختراع شد؟ ماهیِ درست را بگیر!',
+      pts:4,
+      options:[{txt:'خط',ok:true},{txt:'کشاورزی',ok:false},{txt:'نقشه',ok:false}]
+    },
+    {
+      type:'tf',
+      title:'جمله‌های زیر را درست یا نادرست تشخیص بده.',
+      pts:6,
+      perPts:2,
+      rows:[
+        {txt:'فرمانروایان برای برقراری نظم و قانون به وجود آمدند.', ok:true},
+        {txt:'همه محیط‌های زندگی شبیه هم هستند.', ok:false},
+        {txt:'تقسیم کار و تولید اضافه باعث شکل‌گیری شهرها شد.', ok:true}
+      ]
+    },
+    {
+      type:'scramble',
+      title:'با حروف نامرتب، کلمه درست را بساز!',
+      pts:5,
+      items:[
+        {sentence:'برای نوشتن قراردادها، <b>خ____</b> اختراع شد.', letters:['ط','خ'], answer:'خط'},
+        {sentence:'برای برقراری نظم و قانون، <b>ف____</b> به وجود آمدند.', letters:['ر','ف','م','ا','ن','و','ا','ر'], answer:'فرمانروا'}
+      ]
+    },
+    {
+      type:'match',
+      title:'کلمات ستون راست را با عبارت‌های ستون چپ مچ کن!',
+      pts:4,
+      pairs:[
+        {left:'خط', right:'برای نوشتن قراردادها و نگه‌داشتن اطلاعات'},
+        {left:'فرمانروا', right:'برای برقراری نظم و قانون در شهرها'}
+      ]
+    }
+  ]
+};
+
+const WORLD_META = {
+  geo:  {tag:'🌍 دنیای جغرافی‌دانان', color:'linear-gradient(135deg,#0277bd,#26c6da)', theme:'geo-theme'},
+  cave: {tag:'⛰️ دنیای انسان‌های اولیه', color:'linear-gradient(135deg,#bf360c,#f57c00)', theme:'cave-theme'},
+  city: {tag:'🏰 دنیای تکامل‌یافته‌ها', color:'linear-gradient(135deg,#4a148c,#c2185b)', theme:'city-theme'}
+};
+
+function startWorld(worldKey){
+  state.currentWorld=worldKey;
+  state.currentQ=0;
+  showQuestion();
+}
+
+function showQuestion(){
+  const wk=state.currentWorld;
+  const qs=QUESTIONS[wk];
+  if(state.currentQ >= qs.length){
+    state.perWorld[wk].done=true;
+    updateWorldStatuses();
+    backToSelect();
+    return;
+  }
+  const q=qs[state.currentQ];
+  const meta=WORLD_META[wk];
+  const tag=document.getElementById('qWorldTag');
+  tag.textContent=meta.tag;
+  tag.style.background=meta.color;
+  document.getElementById('qProgress').textContent='سؤال '+toFa(state.currentQ+1)+' از '+toFa(qs.length);
+
+  const card=document.getElementById('qCard');
+  card.className='q-card '+meta.theme;
+  card.innerHTML=`<div class="q-points">${toFa(q.pts)} امتیاز</div>
+    <div class="q-title">${q.title}</div>
+    ${q.img?`<div class="q-img">${q.img}</div>`:''}`;
+
+  const fb=document.getElementById('qFeedback');
+  fb.className='feedback'; fb.innerHTML='';
+
+  const btnNext=document.getElementById('btnNextQ');
+  btnNext.style.display='none';
+
+  renderQuestion(q, card, fb, wk);
+  showScreen('screenQuestion');
+}
+
+function unlockNext(){
+  const wk=state.currentWorld;
+  const qs=QUESTIONS[wk];
+  const btn=document.getElementById('btnNextQ');
+  btn.style.display='inline-block';
+  btn.textContent = (state.currentQ === qs.length-1) ? 'پایان این دنیا ✅' : 'سؤال بعدی ➡️';
+}
+function nextQuestion(){
+  state.currentQ++;
+  showQuestion();
+}
+
+function renderQuestion(q, card, fb, wk){
+  switch(q.type){
+    case 'tools':     renderTools(q,card,fb,wk); break;
+    case 'bubble':    renderBubble(q,card,fb,wk); break;
+    case 'fishing':   renderFishing(q,card,fb,wk); break;
+    case 'sort':      renderSort(q,card,fb,wk); break;
+    case 'tf':        renderTF(q,card,fb,wk); break;
+    case 'scramble':  renderScramble(q,card,fb,wk); break;
+    case 'match':     renderMatch(q,card,fb,wk); break;
+    case 'puzzle':    renderPuzzle(q,card,fb,wk); break;
+  }
+}
+
+function renderTools(q,card,fb,wk){
+  const grid=document.createElement('div');
+  grid.className='tools-grid';
+  const items=shuffle(q.items);
+  if(q.singleChoice){
+    let done=false;
+    items.forEach(t=>{
+      const d=document.createElement('div');
+      d.className='tool-item';
+      d.innerHTML=`<span class="tic">${t.ic}</span>${t.name}`;
+      d.onclick=()=>{
+        if(done) return;
+        if(t.ok){
+          done=true; d.classList.add('picked'); awardScore(wk,q.pts,true);
+          fb.className='feedback ok show';
+          fb.innerHTML='✅ آفرین! پاسخ درست: <b>'+t.name+'</b> (+'+toFa(q.pts)+' امتیاز)';
+          unlockNext();
+        } else {
+          d.classList.add('rejected'); awardScore(wk,0,false);
+          fb.className='feedback no show';
+          fb.innerHTML='❌ این انتخاب درست نیست! (−۲ امتیاز)';
+          setTimeout(()=>d.classList.remove('rejected'),800);
+        }
+      };
+      grid.appendChild(d);
+    });
+  } else {
+    let picked=0, wrongCount=0, finished=false;
+    const need=items.filter(t=>t.ok).length;
+    items.forEach(t=>{
+      const d=document.createElement('div');
+      d.className='tool-item';
+      d.innerHTML=`<span class="tic">${t.ic}</span>${t.name}`;
+      d.onclick=()=>{
+        if(finished || d.classList.contains('picked')||d.classList.contains('rejected')) return;
+        if(t.ok){
+          d.classList.add('picked'); picked++; sPop(); confettiBurst(5);
+          if(picked===need){
+            finished=true;
+            fb.className='feedback ok show';
+            fb.innerHTML='✅ آفرین! همه ابزارهای جغرافی‌دان را درست انتخاب کردی.';
+            const pts = Math.max(0, q.pts - wrongCount*2);
+            awardScore(wk, pts, pts>0);
+            unlockNext();
+          }
+        } else {
+          d.classList.add('rejected'); wrongCount++; awardScore(wk,0,false);
+          fb.className='feedback no show';
+          fb.innerHTML='❌ «'+t.name+'» ابزار جغرافی‌دان نیست! (−۲ امتیاز)';
+          setTimeout(()=>d.classList.remove('rejected'),800);
+        }
+      };
+      grid.appendChild(d);
+    });
+  }
+  card.appendChild(grid);
+}
+
+function renderBubble(q,card,fb,wk){
+  const area=document.createElement('div');
+  area.className='bubbles-area';
+  const pos=[{left:'4%',top:'10%'},{left:'35%',top:'42%'},{left:'64%',top:'8%'}];
+  const opts=shuffle(q.options);
+  let done=false;
+  opts.forEach((b,i)=>{
+    const el=document.createElement('div');
+    el.className='bubble';
+    el.style.width=el.style.height='118px';
+    el.style.left=pos[i].left; el.style.top=pos[i].top;
+    el.style.animationDelay=(i*0.5)+'s';
+    el.textContent=b.txt;
+    el.onclick=()=>{
+      if(done) return;
+      if(b.ok){
+        done=true; el.classList.add('pop'); sPop(); confettiBurst(10);
+        fb.className='feedback ok show';
+        fb.innerHTML='✅ درست است! (+'+toFa(q.pts)+' امتیاز)';
+        awardScore(wk,q.pts,true);
+        unlockNext();
+      } else {
+        el.classList.add('wrong-pop'); awardScore(wk,0,false);
+        fb.className='feedback no show';
+        fb.innerHTML='❌ نه! این پاسخ درست نیست. (−۲ امتیاز)';
+        setTimeout(()=>el.classList.remove('wrong-pop'),700);
+      }
+    };
+    area.appendChild(el);
+  });
+  card.appendChild(area);
+}
+
+function renderFishing(q,card,fb,wk){
+  const area=document.createElement('div');
+  area.className='fishing-area';
+  const opts=shuffle(q.options);
+  let done=false;
+  opts.forEach((f,i)=>{
+    const el=document.createElement('div');
+    el.className='fish';
+    el.style.top=(25+i*58)+'px';
+    el.style.animationDelay=(i*1.1)+'s';
+    el.textContent=f.txt;
+    el.onclick=()=>{
+      if(done) return;
+      if(f.ok){
+        done=true; el.classList.add('caught'); awardScore(wk,q.pts,true);
+        fb.className='feedback ok show';
+        fb.innerHTML='✅ عالی! پاسخ درست: <b>'+f.txt+'</b> (+'+toFa(q.pts)+' امتیاز)';
+        unlockNext();
+      } else {
+        awardScore(wk,0,false);
+        fb.className='feedback no show';
+        fb.innerHTML='❌ این ماهی درست نیست! (−۲ امتیاز)';
+      }
+    };
+    area.appendChild(el);
+  });
+  card.appendChild(area);
+}
+
+function renderSort(q,card,fb,wk){
+  const list=document.createElement('div');
+  list.className='sort-list';
+  const indexed=q.steps.map((s,i)=>({s,i}));
+  const shuffled=shuffle(indexed);
+  let checked=false;
+
+  shuffled.forEach(item=>{
+    const el=document.createElement('div');
+    el.className='sort-item';
+    el.dataset.correct=item.i;
+    el.innerHTML=`<span class="sort-num">•</span><span style="flex:1; text-align:right;">${item.s}</span>
+      <span class="moves">
+        <button type="button" data-dir="up">▲</button>
+        <button type="button" data-dir="down">▼</button>
+      </span>`;
+    list.appendChild(el);
+  });
+
+  function refreshNumbers(){
+    [...list.children].forEach((el,i)=>{
+      el.querySelector('.sort-num').textContent=toFa(i+1);
+    });
+  }
+  refreshNumbers();
+
+  list.addEventListener('click', e=>{
+    if(checked) return;
+    const btn=e.target.closest('button[data-dir]');
+    if(!btn) return;
+    const item=btn.closest('.sort-item');
+    const dir=btn.dataset.dir;
+    if(dir==='up' && item.previousElementSibling){
+      list.insertBefore(item, item.previousElementSibling);
+    } else if(dir==='down' && item.nextElementSibling){
+      list.insertBefore(item.nextElementSibling, item);
+    }
+    refreshNumbers();
+    checkOrder();
+  });
+
+  function checkOrder(){
+    if(checked) return;
+    const items=[...list.children];
+    const ok=items.every((el,i)=> Number(el.dataset.correct)===i);
+    if(ok){
+      checked=true;
+      items.forEach(el=>el.classList.add('correct'));
+      fb.className='feedback ok show';
+      fb.innerHTML='✅ آفرین! ترتیب را درست مرتب کردی. (+'+toFa(q.pts)+' امتیاز)';
+      awardScore(wk,q.pts,true);
+      unlockNext();
+    }
+  }
+
+  card.appendChild(list);
+  const hint=document.createElement('p');
+  hint.style.cssText='font-size:.75rem; color:#78909c; text-align:center; margin-top:6px;';
+  hint.textContent='با دکمه‌های ▲ و ▼ جای عبارت‌ها را عوض کن.';
+  card.appendChild(hint);
+}
+
+function renderTF(q,card,fb,wk){
+  let doneCount=0;
+  q.rows.forEach((r,idx)=>{
+    const row=document.createElement('div');
+    row.className='tf-row';
+    row.innerHTML=`<p>${toFa(idx+1)}. ${r.txt}</p>`;
+    const btns=document.createElement('div');
+    btns.className='tf-buttons';
+    const bT=document.createElement('button');
+    bT.className='tf-btn tf-true'; bT.textContent='✅ درست';
+    const bF=document.createElement('button');
+    bF.className='tf-btn tf-false'; bF.textContent='❌ نادرست';
+    bT.onclick=()=>{
+      if(row.dataset.done) return;
+      row.dataset.done='1'; doneCount++;
+      if(r.ok){ bT.classList.add('chosen-correct'); awardScore(wk,q.perPts,true); }
+      else { bT.classList.add('chosen-wrong'); awardScore(wk,0,false); }
+      fb.className='feedback '+(r.ok?'ok':'no')+' show';
+      fb.innerHTML = r.ok ? '✅ درست بود! (+'+toFa(q.perPts)+' امتیاز)' : '❌ نادرست بود! (−۲ امتیاز)';
+      if(doneCount===q.rows.length) unlockNext();
+    };
+    bF.onclick=()=>{
+      if(row.dataset.done) return;
+      row.dataset.done='1'; doneCount++;
+      if(!r.ok){ bF.classList.add('chosen-correct'); awardScore(wk,q.perPts,true); }
+      else { bF.classList.add('chosen-wrong'); awardScore(wk,0,false); }
+      fb.className='feedback '+(!r.ok?'ok':'no')+' show';
+      fb.innerHTML = !r.ok ? '✅ درست بود که نادرست است! (+'+toFa(q.perPts)+' امتیاز)' : '❌ اشتباه بود، این جمله درست است! (−۲ امتیاز)';
+      if(doneCount===q.rows.length) unlockNext();
+    };
+    btns.appendChild(bT); btns.appendChild(bF);
+    row.appendChild(btns);
+    card.appendChild(row);
+  });
+}
+
+function renderScramble(q,card,fb,wk){
+  let doneItems=0;
+  const perPts=Math.round(q.pts/q.items.length);
+  q.items.forEach(item=>{
+    const wrap=document.createElement('div');
+    wrap.className='scramble-wrap';
+    wrap.innerHTML=`<div class="scramble-sentence">${item.sentence}</div>`;
+    const lettersRow=document.createElement('div');
+    lettersRow.className='scramble-letters';
+    const answerRow=document.createElement('div');
+    answerRow.className='scramble-answer';
+    const checkBtn=document.createElement('button');
+    checkBtn.className='btn btn-blue';
+    checkBtn.style.cssText='padding:7px 20px; font-size:.85rem;';
+    checkBtn.textContent='بررسی پاسخ';
+
+    let chosen=[];
+    shuffle(item.letters).forEach(L=>{
+      const tile=document.createElement('div');
+      tile.className='letter-tile'; tile.textContent=L;
+      tile.dataset.letter=L;
+      tile.onclick=()=>{
+        if(tile.classList.contains('used')||wrap.dataset.done) return;
+        tile.classList.add('used');
+        const ansTile=document.createElement('div');
+        ansTile.className='letter-tile'; ansTile.textContent=L;
+        ansTile.dataset.letter=L;
+        ansTile._src=tile;
+        ansTile.onclick=()=>{
+          if(wrap.dataset.done) return;
+          ansTile.remove(); tile.classList.remove('used');
+          chosen=chosen.filter(x=>x!==ansTile);
+        };
+        chosen.push(ansTile);
+        answerRow.appendChild(ansTile);
+      };
+      lettersRow.appendChild(tile);
+    });
+
+    checkBtn.onclick=()=>{
+      if(wrap.dataset.done) return;
+      const ans=chosen.map(t=>t.dataset.letter).join('');
+      if(ans===item.answer){
+        wrap.dataset.done='1'; doneItems++;
+        fb.className='feedback ok show';
+        fb.innerHTML='✅ آفرین! کلمه درست: <b>'+item.answer+'</b> (+'+toFa(perPts)+' امتیاز)';
+        awardScore(wk,perPts,true);
+        checkBtn.style.display='none';
+        if(doneItems===q.items.length) unlockNext();
+      } else {
+        fb.className='feedback no show';
+        fb.innerHTML='❌ کلمه درست نیست. دوباره تلاش کن! (−۲ امتیاز)';
+        awardScore(wk,0,false);
+        chosen.forEach(t=>t.classList.add('wrong'));
+        setTimeout(()=>{
+          chosen.forEach(t=>{
+            t.classList.remove('wrong');
+            t._src.classList.remove('used');
+            t.remove();
+          });
+          chosen=[];
+        },800);
+      }
+    };
+
+    wrap.appendChild(lettersRow);
+    wrap.appendChild(answerRow);
+    wrap.appendChild(checkBtn);
+    card.appendChild(wrap);
+  });
+}
+
+function renderMatch(q,card,fb,wk){
+  const wrap=document.createElement('div');
+  wrap.className='match-wrap';
+  const leftCol=document.createElement('div');
+  leftCol.className='match-col';
+  const rightCol=document.createElement('div');
+  rightCol.className='match-col';
+
+  let selectedLeft=null;
+  let matched=0;
+  const perPts=Math.round(q.pts/q.pairs.length);
+
+  shuffle(q.pairs.map(p=>p.right)).forEach(txt=>{
+    const el=document.createElement('div');
+    el.className='match-item'; el.textContent=txt;
+    el.onclick=()=>{
+      if(el.classList.contains('matched')||!selectedLeft) return;
+      const pair=q.pairs.find(p=>p.left===selectedLeft.textContent && p.right===el.textContent);
+      if(pair){
+        selectedLeft.classList.remove('selected');
+        selectedLeft.classList.add('matched');
+        el.classList.add('matched');
+        matched++; sPop(); confettiBurst(4);
+        fb.className='feedback ok show';
+        fb.innerHTML='✅ «'+pair.left+'» به «'+pair.right+'» وصل شد. (+'+toFa(perPts)+' امتیاز)';
+        awardScore(wk,perPts,true);
+        selectedLeft=null;
+        if(matched===q.pairs.length){
+          fb.innerHTML='✅ آفرین! همه موارد را درست مچ کردی.';
+          unlockNext();
+        }
+      } else {
+        el.classList.add('wrong-match');
+        setTimeout(()=>el.classList.remove('wrong-match'),600);
+        fb.className='feedback no show';
+        fb.innerHTML='❌ این دو به هم مربوط نیستند. دوباره تلاش کن. (−۲ امتیاز)';
+        awardScore(wk,0,false);
+      }
+    };
+    rightCol.appendChild(el);
+  });
+
+  shuffle(q.pairs.map(p=>p.left)).forEach(txt=>{
+    const el=document.createElement('div');
+    el.className='match-item'; el.textContent=txt;
+    el.onclick=()=>{
+      if(el.classList.contains('matched')) return;
+      leftCol.querySelectorAll('.match-item').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected'); selectedLeft=el;
+    };
+    leftCol.appendChild(el);
+  });
+
+  wrap.appendChild(rightCol);
+  wrap.appendChild(leftCol);
+  card.appendChild(wrap);
+  const hint=document.createElement('p');
+  hint.style.cssText='font-size:.75rem; color:#78909c; text-align:center; margin-top:8px;';
+  hint.textContent='اول روی عبارت در ستون راست بزن، سپس روی کلمه درست در ستون چپ.';
+  card.appendChild(hint);
+}
+
+function renderPuzzle(q,card,fb,wk){
+  const board=document.createElement('div');
+  board.className='puzzle-board';
+  const pool=document.createElement('div');
+  pool.className='puzzle-pieces';
+
+  let selectedPiece=null;
+  let placed=0;
+  const perPts=Math.round(q.pts/q.pieces.length);
+
+  q.pieces.forEach((p,i)=>{
+    const slot=document.createElement('div');
+    slot.className='puzzle-slot';
+    slot.dataset.index=i;
+    slot.innerHTML=`<span class="slot-num">${toFa(i+1)}</span><span class="slot-hint">جای ${toFa(i+1)}</span>`;
+    slot.onclick=()=>{
+      if(slot.classList.contains('filled')||!selectedPiece) return;
+      const pi=Number(selectedPiece.dataset.index);
+      if(pi===i){
+        slot.classList.add('filled');
+        slot.innerHTML=`<span class="slot-num">${toFa(i+1)}</span><span>${selectedPiece.innerHTML}</span>`;
+        selectedPiece.remove();
+        selectedPiece=null;
+        placed++; sPop(); confettiBurst(5);
+        fb.className='feedback ok show';
+        fb.innerHTML='✅ درست! تکه '+(i+1)+' در جای خودش نشست. (+'+toFa(perPts)+' امتیاز)';
+        awardScore(wk,perPts,true);
+        if(placed===q.pieces.length){
+          fb.innerHTML='✅ آفرین! پازل را کامل و درست چیدی.';
+          unlockNext();
+        }
+      } else {
+        slot.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});
+        awardScore(wk,0,false);
+        fb.className='feedback no show';
+        fb.innerHTML='❌ این تکه در جای '+(i+1)+' نمی‌نشیند! (−۲ امتیاز)';
+      }
+    };
+    board.appendChild(slot);
+  });
+
+  shuffle(q.pieces.map((p,i)=>({...p,i}))).forEach(p=>{
+    const el=document.createElement('div');
+    el.className='puzzle-piece';
+    el.dataset.index=p.i;
+    el.innerHTML=`<span class="pic">${p.ic}</span>${p.txt}`;
+    el.onclick=()=>{
+      pool.querySelectorAll('.puzzle-piece').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPiece=el;
+      fb.className='feedback ok show';
+      fb.innerHTML='👆 حالا روی جای خالیِ درست در بالا کلیک کن.';
+    };
+    pool.appendChild(el);
+  });
+
+  card.appendChild(board);
+  const hint=document.createElement('p');
+  hint.style.cssText='font-size:.75rem; color:#78909c; text-align:center; margin:4px 0 8px;';
+  hint.textContent='اول روی یک تکه در پایین کلیک کن، بعد روی جای خالی درست در بالا کلیک کن.';
+  card.appendChild(hint);
+  card.appendChild(pool);
+}
+
+/* =========================================================
+   فال حافظ یلدا
+   ========================================================= */
+const HAFEZ_FALS = [
+  {title:'غزل ۱', verse:'الا یا ایها الساقی ادر کأساً و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها', meaning:'دل به کارهای بزرگ بده؛ اولش سخت است اما پایانش شیرین خواهد بود.'},
+  {title:'غزل ۲', verse:'اگر آن ترک شیرازی به دست آرد دل ما را\nبه خال هندویش بخشم سمرقند و بخارا را', meaning:'برای رسیدن به آرزوهایت باید مهربان و بخشنده باشی.'},
+  {title:'غزل ۳', verse:'صبا به لطف بگو آن غزال رعنا را\nکه سر به کوه و بیابان تو داده‌ای ما را', meaning:'پیام دوستی و محبت را به دیگران برسان.'},
+  {title:'غزل ۴', verse:'دل می‌رود ز دستم صاحبدلان خدا را\nدردا که راز پنهان خواهد شد آشکارا', meaning:'مراقب رازها و احساسات خود باش و صبور باش.'},
+  {title:'غزل ۵', verse:'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور', meaning:'ناراحت نباش؛ روزهای خوب و شاد در راه است.'},
+  {title:'غزل ۶', verse:'رسید مژده که ایام غم نخواهد ماند\nچنان نماند چنین نیز هم نخواهد ماند', meaning:'مشکلات موقتی هستند و به زودی شادی جای آن‌ها را می‌گیرد.'},
+  {title:'غزل ۷', verse:'سینه مالامال درد است ای دریغا مرهمی\nدل ز تنهایی به جان آمد خدا را همدمی', meaning:'با دوستان و خانواده‌ات بیشتر وقت بگذران تا دل‌تنگ نشوی.'},
+  {title:'غزل ۸', verse:'دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند', meaning:'انسان موجودی ارزشمند و آفریده خداست؛ قدر خودت را بدان.'},
+  {title:'غزل ۹', verse:'باغبان گر پنج روزی صحبت گل بایدش\nبر جفای خار هجران صبر بلبل بایدش', meaning:'برای رسیدن به موفقیت باید صبر و تلاش داشته باشی.'},
+  {title:'غزل ۱۰', verse:'دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند', meaning:'در سخت‌ترین لحظه‌ها هم امیدی هست؛ ناامید نشو.'},
+  {title:'غزل ۱۱', verse:'روز هجران و شب فرقت یار آخر شد\nزدم این فال و گذشت اختر و کار آخر شد', meaning:'فال نیک! دوران جدایی و سختی به پایان رسید و شادی نزدیک است.'},
+  {title:'غزل ۱۲', verse:'در ازل پرتو حسنت ز تجلی دم زد\nعشق پیدا شد و آتش به همه عالم زد', meaning:'مهربانی و محبت اساس همه‌چیز است؛ با عشق به دیگران کمک کن.'}
+];
+
+function goHafez(){
+  showScreen('hafezScreen');
+  buildYaldaWheel();
+}
+
+function buildYaldaWheel(){
+  const grid=document.getElementById('wheelGrid');
+  if(grid.dataset.built) return;
+  grid.dataset.built='1';
+  for(let i=1;i<=12;i++){
+    const b=document.createElement('div');
+    b.className='wheel-num';
+    b.textContent=toFa(i);
+    b.onclick=()=>spinYalda(b, i);
+    grid.appendChild(b);
+  }
+}
+
+function spinYalda(el, num){
+  const all=document.querySelectorAll('.wheel-num');
+  all.forEach(x=>x.classList.remove('spinning'));
+  el.classList.add('spinning');
+  sPop();
+
+  setTimeout(()=>{
+    all.forEach(x=>x.classList.remove('spinning'));
+    const fal=HAFEZ_FALS[(num-1)%HAFEZ_FALS.length];
+    state.chosenFal = fal;
+    const res=document.getElementById('hafezResult');
+    res.innerHTML=`
+      <div class="hafez-box">
+        <h4>🍉 فال حافظ برای تو (${fal.title}) 🍉</h4>
+        <div class="hafez-verse">${fal.verse.replace(/\n/g,'<br>')}</div>
+        <div class="hafez-meaning">💡 پیام فال: ${fal.meaning}</div>
+      </div>
+    `;
+    document.getElementById('btnGoReport').style.display='inline-block';
+    confettiBurst(26);
+    sCorrect();
+  }, 1400);
+}
+
+/* =========================================================
+   کارنامه نهایی + ذخیره عکس
+   ========================================================= */
+function finishGame(){
+  if(!state.chosenFal) return;
+  showScreen('reportScreen');
+
+  const geoScore = Math.max(0, Math.min(30, state.perWorld.geo.score));
+  const caveScore = Math.max(0, Math.min(30, state.perWorld.cave.score));
+  const cityScore = Math.max(0, Math.min(30, state.perWorld.city.score));
+  const total = Math.min(90, geoScore + caveScore + cityScore);
+  const outOf20 = (total/90*20).toFixed(1);
+
+  document.getElementById('reportName').textContent='دانش‌آموز عزیز: '+state.studentName;
+  document.getElementById('reportTotal').textContent=toFa(total)+' از ۹۰';
+  document.getElementById('reportOutOf').textContent='نمره از ۲۰: '+toFa(outOf20);
+
+  document.getElementById('reportBreakdown').innerHTML=`
+    <div class="rb-card"><span class="rbi">🌍</span>جغرافی‌دانان<div class="rb-score">${toFa(geoScore)} از ۳۰</div></div>
+    <div class="rb-card"><span class="rbi">🔥</span>انسان‌های اولیه<div class="rb-score">${toFa(caveScore)} از ۳۰</div></div>
+    <div class="rb-card"><span class="rbi">🏛️</span>تکامل‌یافته‌ها<div class="rb-score">${toFa(cityScore)} از ۳۰</div></div>
+  `;
+  const pct=total/90;
+  let medal='🥉', msg='تلاش خوبی داشتی! با کمی تمرین بیشتر، عالی می‌شوی.';
+  if(pct>=0.9){ medal='🏆'; msg='فوق‌العاده! تو یک جغرافی‌دان و انسان متمدن کامل هستی!'; }
+  else if(pct>=0.75){ medal='🥇'; msg='آفرین! خیلی خوب بود. کمی تمرین بیشتر تا مدال طلایی کامل!'; }
+  else if(pct>=0.5){ medal='🥈'; msg='خوب بود! درس‌ها را یک بار دیگر مرور کن.'; }
+  document.getElementById('reportMedal').textContent=medal;
+  document.getElementById('reportMsg').textContent=msg;
+
+  document.getElementById('reportHafez').innerHTML=`
+    <h4>🍉 فال حافظ تو (${state.chosenFal.title}) 🍉</h4>
+    <div class="verse">${state.chosenFal.verse.replace(/\n/g,'<br>')}</div>
+  `;
+
+  confettiBurst(40);
+}
+
+function saveReportImage(){
+  const el = document.getElementById('reportCapture');
+  html2canvas(el, {
+    backgroundColor: '#0d1b4c',
+    scale: 2,
+    useCORS: true
+  }).then(canvas=>{
+    const link=document.createElement('a');
+    link.download='کارنامه-سفر-تکامل-'+state.studentName+'.png';
+    link.href=canvas.toDataURL('image/png');
+    link.click();
+  }).catch(()=>{
+    alert('خطا در ذخیره عکس. لطفاً دوباره تلاش کنید.');
+  });
+}
+</script>
+</body>
+</html>
